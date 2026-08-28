@@ -1,4 +1,4 @@
-# Plan document template (autonomous mode)
+# Plan document template
 
 The plan doc is the single source of truth for the whole change. It must be a
 **complete handoff document**: a fresh session given only this doc + the repo
@@ -138,8 +138,9 @@ log, the frozen boundary, and the rollback story.
 
 ## Escalation log
 - One row per escalation: | Date | Trigger | What was asked | Ruling | Consequences |
-- This replaces the visibility the developer had in interactive mode — every
-  stop-and-ask and its outcome is recorded here, with attribution.
+- This replaces the visibility the developer would have had seeing every
+  executor handoff — every stop-and-ask and its outcome is recorded here,
+  with attribution.
 
 ## Architect journal
 - Append-only notes by the architect: verification lessons (the specific way

@@ -1,10 +1,9 @@
 ---
 name: auto-architect-refactor
-description: Autonomously plan and execute a large refactor or migration in an existing codebase — a major restructuring, a state-management/persistence/framework migration, or replacing/rebuilding a subsystem — through an architect/executor model where the architect drives subagent executors, escalating to the developer only at planning gates, rulings, and final review. Use when the user wants a big transformation carried out autonomously (eg. "do this migration end to end"), or when resuming an architect role from a handoff prompt that references this skill.
-
+description: Autonomously plan and execute a large refactor or migration in an existing codebase — a major restructuring, a state-management/persistence/framework migration, or replacing/rebuilding a subsystem — through an architect/executor model where the architect drives subagent executors, escalating to the developer only at planning gates, rulings, and final review. Use this whenever the user describes a big or risky transformation they want to make ("I want to refactor X", "we should migrate to Y", "restructure this"), or wants help making architectural decisions about libraries/dependencies/approach — even if they don't say "plan" or "architect". Also use this when resuming an architect role from a handoff prompt that references this skill.
 ---
 
-# Big Change (Autonomous) — standing architect driving subagent executors
+# auto-architect-refactor — planning and standing architect driving subagent executors
 
 This is a **conversation guide, not a one-shot workflow**. It structures a long
 process: investigate → decide → finalize → plan → execute-via-subagents →
@@ -28,7 +27,7 @@ autonomous, with the developer involved only at the gates defined below.
   reports in transit — the Escalation policy and your phase-boundary updates
   replace that visibility.
 - **The plan document on disk is the single source of truth** — never any
-  conversation. In autonomous mode this matters even more: the architect
+  conversation. In this mode this matters even more: the architect
   session burns context fast (it hosts orchestration + reports +
   verification), so externalize continuously (status log, escalation log,
   architect journal) rather than saving nuance for a handoff.

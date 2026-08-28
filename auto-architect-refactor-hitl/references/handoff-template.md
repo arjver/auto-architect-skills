@@ -24,7 +24,7 @@ the handoff exists to prevent exactly that.
 1. **Role + working model** — architect/executor split, the user runs executor
    sessions by pasting prompts, verify from artifacts never self-reports,
    plan doc is the source of truth. Tell the successor to invoke the
-   `big-change` skill in the new conversation so the full process guide loads.
+   `auto-architect-refactor-hitl` skill in the new conversation so the full process guide loads.
 2. **The problem and the analysis behind it** — condensed but with the actual
    evidence (the quantified findings, the live bugs), so the successor can
    defend the plan, not just follow it.

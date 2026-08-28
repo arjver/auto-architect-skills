@@ -1,4 +1,4 @@
-# Architect → architect handoff (autonomous mode)
+# Architect → architect handoff
 
 The handoff prompt is pasted by the **user** into a fresh architect
 conversation — executors die with the session, so there is one hard rule:
@@ -16,7 +16,7 @@ single fenced code block.
 
 ## What makes a good handoff
 
-In autonomous mode most of the nuance should already live in the plan doc —
+In this mode most of the nuance should already live in the plan doc —
 the Escalation log carries every ruling, the Architect journal carries the
 verification lessons and cautionary tales, the Status log carries state. If
 those are maintained, the handoff prompt is lean: pointers plus whatever is
@@ -70,6 +70,5 @@ firmly at those sections — the handoff exists to prevent exactly that.
   handoff prompt.
 - Tell the user explicitly: paste this into a new conversation, and this
   (old) conversation is done as architect — parallel architects diverge.
-- Calibration: because the logs carry the bulk, good autonomous-mode handoffs
-  run 60–120 lines. Much below, the inline restatements are missing; much
+- Calibration: because the logs carry the bulk, good handoffs run 60–120 lines. Much below, the inline restatements are missing; much
   above, it's duplicating the plan doc.

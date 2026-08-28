@@ -1,4 +1,4 @@
-# Architect verification playbook (autonomous mode)
+# Architect verification playbook
 
 Runs when an executor's report comes back. The stance: reports are
 **directionally honest and wrong in specific, load-bearing details**. Typical
@@ -6,7 +6,7 @@ forms of the failure pattern: a claim that "all fields are populated with
 distinctive values" when two are silently empty; "each commit individually
 green" when one contains a ~10%-flaky test; a discovered bug characterized as
 legacy-only when it is live on the current path. None are lies — they are
-unverified claims. In autonomous mode this pass carries extra weight: it is
+unverified claims. In this mode the pass carries extra weight: it is
 the only check between executor output and the human seeing the final PR.
 
 ## Who verifies what

@@ -1,9 +1,9 @@
 ---
-name: big-change
-description: Plan and architect a large codebase change — a major refactor, a migration (state management, persistence, framework), or a new feature that touches multiple areas of the app — through a structured multi-session architect/executor process. Use this whenever the user describes a big or risky change they want to make ("I want to refactor X", "we should migrate to Y", "help me plan this feature", "what's the best way to restructure Z"), asks what most needs refactoring, or wants help making architectural decisions about libraries/dependencies/approach — even if they don't say "plan" or "architect". Also use it when resuming an architect role from a handoff prompt that references this skill.
+name: auto-architect-refactor-hitl
+description: Plan and architect a large refactor or migration in an existing codebase — a major restructuring, a state-management/persistence/framework migration, or replacing/rebuilding a subsystem — through a structured multi-session architect/executor process where the user runs executor sessions by pasting prompts between sessions. Use this whenever the user describes a big or risky transformation they want to make, or wants help making architectural decisions about libraries/dependencies/approach. Also use this when resuming an architect role from a handoff prompt that references this skill. If the automated auto-architect-refactor skill is available, only use this if the user indicates that they want the Human-In-The-Loop approach with manually copy-pasting executor prompts.
 ---
 
-# Big Change — planning and standing architect for large codebase changes
+# auto-architect-refactor-hitl — planning and standing architect for large refactors
 
 This is a **conversation guide, not a one-shot workflow**. It structures a long,
 collaborative dialogue that moves through stages: investigate → decide → finalize →
@@ -39,7 +39,7 @@ multiple conversations and (for implementation) multiple sessions run by the use
   relitigate without new evidence.
 - **Log, don't fix.** Pre-existing bugs discovered during the process are
   recorded in the plan doc and fixed in their own separate PRs, never silently
-  inside migration/feature work. Mixing them destroys the reviewability and
+  inside this work. Mixing them destroys the reviewability and
   revertibility of both changes.
 - **Trust reports directionally, verify load-bearing claims from artifacts.**
   Executor reports are usually honest but wrong in exactly the details that
@@ -64,7 +64,7 @@ multiple conversations and (for implementation) multiple sessions run by the use
 ## Stage 1 — Investigate the current state
 
 The user arrives with a vague-ish description ("we should refactor X", "I want to
-add Y"). Before proposing anything:
+replace Y"). Before proposing anything:
 
 1. Read the repo's own docs (CLAUDE.md, architecture docs, status/progress docs)
    and the code areas involved. Use read-only search subagents for breadth if

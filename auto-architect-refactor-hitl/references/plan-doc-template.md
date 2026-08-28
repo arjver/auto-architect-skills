@@ -6,7 +6,7 @@ continue the work. Write it for that reader, not for the user who already knows
 the context.
 
 Adapt the skeleton below to the change — sections that don't apply (e.g. a soak
-window for a low-risk feature) get dropped, not filled with filler. What never
+window for a low-risk refactor) get dropped, not filled with filler. What never
 gets dropped: the execution model, the status log, the frozen boundary, and the
 rollback story.
 
