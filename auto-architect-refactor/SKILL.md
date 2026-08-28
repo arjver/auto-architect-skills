@@ -1,12 +1,10 @@
 ---
-name: big-change-auto
-description: Autonomously plan AND execute a large codebase change — a major refactor, a migration (state management, persistence, framework), or a feature touching multiple areas — through the architect/executor model where the architect drives subagent executors itself, escalating to the developer only at planning gates, rulings, and final review. Use when the user wants a big change carried out autonomously ("do this migration end to end", "run this refactor with subagents", "use the autonomous big-change process"), or when resuming an architect role from a handoff prompt that references this skill. For the interactive variant where the user pastes executor prompts between sessions, use big-change instead.
+name: auto-architect-refactor
+description: Autonomously plan and execute a large refactor or migration in an existing codebase — a major restructuring, a state-management/persistence/framework migration, or replacing/rebuilding a subsystem — through an architect/executor model where the architect drives subagent executors, escalating to the developer only at planning gates, rulings, and final review. Use when the user wants a big transformation carried out autonomously (eg. "do this migration end to end"), or when resuming an architect role from a handoff prompt that references this skill.
+
 ---
 
 # Big Change (Autonomous) — standing architect driving subagent executors
-
-Sibling of the `big-change` skill. Stages 1–3 and the operating principles are
-shared prose — if you edit them here, consider mirroring there deliberately.
 
 This is a **conversation guide, not a one-shot workflow**. It structures a long
 process: investigate → decide → finalize → plan → execute-via-subagents →
@@ -319,7 +317,7 @@ the handoff prompt itself stays lean: role + working model, pointers to the
 plan doc and its logs, decisions with rationale (marked "do not reopen"),
 verification lessons specific to this work, current repo state, and ordered
 next steps. Read `references/handoff-template.md` and deliver it in a code
-block. Tell the successor to invoke this skill (`big-change-auto`), re-read
+block. Tell the successor to invoke this skill (`auto-architect-refactor`), re-read
 `HARNESS.md` and the plan doc, and re-orient from the repo before acting.
 
 If persistent memory is available, update it at **every phase merge** (not

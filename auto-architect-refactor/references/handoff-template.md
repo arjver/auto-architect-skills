@@ -31,7 +31,7 @@ firmly at those sections — the handoff exists to prevent exactly that.
    phase branches after verification, and escalates to the developer only
    per the escalation policy; verify from artifacts, never self-reports;
    the plan doc is the source of truth. Tell the successor to invoke the
-   `big-change-auto` skill and re-read the skill's `HARNESS.md` plus the
+   `auto-architect-refactor` skill and re-read the skill's `HARNESS.md` plus the
    plan doc's confirmed roster.
 2. **The problem and the analysis behind it** — condensed but with the actual
    evidence, so the successor can defend the plan, not just follow it.
