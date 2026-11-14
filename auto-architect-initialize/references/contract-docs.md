@@ -102,8 +102,9 @@ Give each phase one gate, and say which kind it is:
 
 - **Mechanical gate** — checkable by running something (a test matrix is
   green, real data imports cleanly). It blocks the next phase.
-- **Acceptance gate** — needs a person or calendar time (use it daily for a
-  week, a reminder fires on a real phone). It runs alongside the next phase,
+- **Acceptance gate** — needs a person or a period of real use (the builder
+  relies on it day to day, a reminder fires on a real phone). It runs
+  alongside the next phase,
   and its result is recorded when it comes in. Making it blocking only
   results in the gate being waived.
 
@@ -128,8 +129,8 @@ else is a pointer to the doc that says it.
 One invariant belongs in every project's agent notes, because build
 sessions add dependencies too: use the versions the docs record and write
 against the documentation for those versions, not from memory; and a new
-dependency is checked at its current release, held to the same maturity
-bar as the planned ones, and recorded in the docs in the same change.
+dependency is checked at its current release, held to the same trust bar
+as the planned ones, and recorded in the docs in the same change.
 
 ## Tracker
 

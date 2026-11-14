@@ -43,7 +43,7 @@ exist. For each category, either decide it or state why it does not apply.
   records from the start.
 - **Persistent formats and public interfaces.** File formats, wire
   protocols, public APIs, plugin APIs, CLI flags, saved queries — anything
-  others will depend on or that gets stored. Version them from day one.
+  others will depend on or that gets stored. Version them from the start.
 - **Deletion, retention, and history.** Soft or hard delete, what is kept
   forever, what an undo or audit feature will need to have been recorded.
 - **Time, money, and locale.** Timezone and calendar semantics, currency
@@ -65,7 +65,7 @@ exist. For each category, either decide it or state why it does not apply.
 | Tier | Test | What to do |
 |---|---|---|
 | Hinge | Reversing it means migrating data, breaking a public contract, or touching most of the codebase; or other decisions depend on it | Decide now with the user. Record rationale and rejected alternatives. If unproven for this combination, make it a spike criterion |
-| Default | Replaceable in days | Record the pick and what keeps it replaceable (a wrapper module, or use confined to one place). Do not call it locked. If the user wants to research it, track it as theirs |
+| Default | Cheap to replace: the change stays inside one module or one area of the code | Record the pick and what keeps it replaceable (a wrapper module, or use confined to one place). Do not call it locked. If the user wants to research it, track it as theirs |
 | Deferred | Cannot be decided well before implementation | List it with who decides (usually the implementer of a named phase) and the doc where they must record it |
 
 The tier sets how firmly a choice is fixed and whether it is spiked. It does
@@ -73,10 +73,12 @@ not set how carefully the choice is made: a core dependency gets the full
 research in `stack-research.md` whichever tier it lands in. A swappable
 library chosen carelessly still costs the build a replacement.
 
-Most decisions are defaults. A plan with fifteen locked choices has
-mis-tiered most of them, and the first implementer to find a better fit will
-reasonably override one — which then teaches every later session that the
-docs are negotiable. Keep "locked" for the few that deserve it.
+Tier honestly in both directions. Calling a cheap-to-replace choice locked
+invites the first implementer who finds a better fit to override it, which
+teaches every later session that the docs are negotiable. Calling a hinge
+decision a default is the costlier mistake, because it is then made
+casually and found out after data exists. When unsure which a decision is,
+treat it as a hinge.
 
 Deferred does not mean unrecorded. Whoever makes a deferred decision writes
 it into the contract docs in the same change, with its reason.

@@ -29,7 +29,7 @@ Terms used throughout:
 - **Core dependency** — a language, framework, service, or library that the
   project's structure or one of its hard parts rests on. Most are hinge
   decisions. Some are swappable (a drag-and-drop library behind one
-  component) and still core, because a poor pick costs weeks.
+  component) and still core, because a poor pick means real rework.
 - **Contract docs** — the documents in the repo that implementation sessions
   build against: architecture, data model, behavior contracts, specs,
   roadmap, agent notes.
@@ -56,11 +56,13 @@ Terms used throughout:
 
 ## Scale the process to the project
 
-The stages below describe the full process for a project that will take
-months and has decisions that are expensive to reverse. Most projects need
-less. Apply these tests instead of running every stage by default:
+The stages below describe the full process, and the full process is the
+default. A smaller project may need less of it. Use these tests to decide
+what a given project needs. When a test is a close call, do the work:
+planning that turns out unnecessary costs little, and a missed hinge
+decision costs a retrofit.
 
-- **A doc exists only if someone will build against it.** A weekend CLI
+- **A doc exists only if someone will build against it.** A small CLI
   needs one short doc: what it is, the few decisions, the build order.
 - **A dependency is researched in proportion to what rests on it.** The
   framework and the data layer get the full procedure; a test runner gets a
@@ -73,9 +75,10 @@ less. Apply these tests instead of running every stage by default:
   say so** ("no spike: every hinge dependency is mature and this combination
   is common"), so the user can object.
 
-Small projects often collapse Stages 1–5 into a few exchanges. That is
-correct, not a shortcut. What does not scale down is the rule on current
-sources below: even a one-line pick is checked against its current release.
+A genuinely small project may cover Stages 1–5 in a few exchanges. Two
+things never scale down: the hinge decisions still get made deliberately,
+and the rule on current sources below still applies, so even a one-line
+pick is checked against its current release.
 
 ## Who decides what
 
@@ -110,8 +113,9 @@ user said they wanted to look into themselves.
 - **Every dependency is chosen on purpose.** Each one is researched,
   compared with its alternatives, and agreed with the user in proportion to
   what rests on it. Prefer modern, well-designed, type-safe tools that fit
-  the project and are established enough to rely on. An obscure package is
-  almost never right: use an established one, or build it.
+  the project and have earned enough trust to rely on. A newer tool with
+  credible people behind it and real adoption qualifies. An obscure package
+  with neither almost never does: use something trusted, or build it.
 - **Fix firmly only what is expensive to reverse.** Calling a swappable
   choice "locked" spends the user's attention and is wrong the first time
   the implementer finds a better fit. This governs how firmly a choice is
@@ -164,17 +168,21 @@ user confirms.
 
 ## Stage 2 — Locate the difficulty
 
-Most of any project is easy, and the difficulty sits in a few places. Find
-them before choosing tools:
+Difficulty is rarely spread evenly across a project; it tends to sit in a
+few places. Find them before choosing tools:
 
 1. Rank the hard parts, with why each is hard *for this project*. Include
    the ones that demo well and fail in the long tail — date and recurrence
    logic, multi-device sync, payment reconciliation, notification delivery,
    and import of messy real-world data are common examples.
-2. Say plainly what is not hard, so no planning effort goes there.
+2. Say what looks straightforward, so planning effort goes to the hard
+   parts first. Straightforward parts still get their decisions made.
 3. For each hard part, name the route: adopt something mature, adapt
    something, or build it. Building a hard part from scratch needs a reason.
-4. Give an honest size estimate and say which parts dominate it.
+4. Give an honest sense of relative size: which parts dominate the effort
+   and which are small. Do not estimate in days or weeks. How long a build
+   takes depends on how it is built, and agent-driven builds vary too
+   widely to predict.
 
 Exit: the user agrees on the ranked hard parts. Their corrections ("that one
 is fine, this one worries me") are input, because they know their own skills
@@ -201,13 +209,13 @@ researching anything.
    exists now, including options newer than your memory of the field.
    Shortlist the serious candidates. Read each one's current documentation
    and release history, and confirm that the capabilities the project needs
-   exist in the current release. Apply the preferences and the maturity bar
+   exist in the current release. Apply the preferences and the trust bar
    in the research guide.
 4. **Tier every decision**:
    - *Hinge* — expensive to reverse. Decide it now with the user, record the
      rationale and rejected alternatives, and if its viability here is
      unproven, make it a spike criterion.
-   - *Default* — replaceable in days. Record the pick and what keeps it
+   - *Default* — cheap to replace. Record the pick and what keeps it
      replaceable (a wrapper module, or use confined to one place), and do
      not call it locked. A swappable core dependency still gets the full
      research.

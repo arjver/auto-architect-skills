@@ -29,7 +29,8 @@ A doc in the repo. Skeleton:
 # Spike plan
 
 Goal: what this validates, and before which commitment (usually the real
-schema). Timebox. The stop rule, stated here in full.
+schema). An effort limit, in executor sessions or correction rounds, not
+calendar time. The stop rule, stated here in full.
 
 ## Scope
 The real stack and project layout, with a deliberately miniature model —
@@ -54,7 +55,8 @@ Rules for exit criteria:
 - **Include the failure paths.** A rejected write rolling back cleanly, an
   expired credential refreshing, a dropped connection recovering. The happy
   path almost always works; these are what the decision actually rests on.
-- **Include the operational realities** that otherwise surface months in:
+- **Include the operational realities** that otherwise surface late in the
+  build:
   changing the schema with data present, upgrading the dependency, running
   on the target hardware or budget, backup and restore.
 - **One criterion pins exact versions** and records the upgrade procedure.

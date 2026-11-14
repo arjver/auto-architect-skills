@@ -2,7 +2,8 @@
 
 Used in Stage 3. How to choose the technology the project is built on: what
 needs a choice, whether to adopt or build, how to research it, the rules on
-current sources, what to prefer, how mature is mature enough, and how to
+current sources, what to prefer, what makes a dependency trustworthy
+enough, and how to
 bring it to the user.
 
 ## What needs a choice
@@ -36,11 +37,11 @@ gets a current-version check and a one-line pick.
   rediscovering years of other people's bugs.
 - **Build** when the need is small or specific to this project, when a
   dependency would bring far more than is used, or when nothing available
-  clears the maturity bar and the thing is small enough to own.
+  clears the trust bar (below) and the thing is small enough to own.
 - **An obscure package is almost never the answer.** A repository with a
-  few stars and one author has to be trusted like an established dependency
-  and maintained like the project's own code. If an established option
-  exists, use that; otherwise build it. The exception is narrow: a niche
+  few stars and no track record has to be relied on like a trusted
+  dependency and maintained like the project's own code. If a trusted
+  option exists, use that; otherwise build it. The exception is narrow: a niche
   problem too complex to build, where there is a specific reason to believe
   this package is sound. That is a judgment for the architect and the user
   together, and the reason is recorded.
@@ -157,31 +158,37 @@ user, who may weigh them differently and will have preferences of their own.
 - **Fit with the constraints**: license, self-hosting, cost, and what the
   people or agents writing the code already know well.
 
-## Mature enough
+## Trustworthy enough
 
 The target is the modern, well-designed option that fits this project and
-is established enough to rely on. Newness is not a goal in itself, and
-neither is age.
+has earned enough trust to rely on. The trust bar is about evidence, not
+age: a recent tool can clear it, and a long-lived one can fail it.
 
-| Established enough | Not |
-|---|---|
-| A stable release line with a history of releases | Prerelease, or weeks old |
-| A team or organization behind it | One author's side project |
-| Used in production by others, in public | A few stars, demos, and announcements |
-| Recent releases, issues answered | No activity in many months |
-| Changelog and documented upgrade path | Breaking changes without notes |
+| Signal | Clears the bar | Does not |
+|---|---|---|
+| Adoption | Used for real by others, visibly: production users, an active community, healthy usage for its niche | A few stars, demos, and announcements |
+| Who is behind it | A team, a company, or a single maintainer with a track record | An unknown author and no adoption |
+| Activity | Regular releases, issues answered | Long inactive |
+| Release discipline | Stable releases, a changelog, a documented upgrade path | Prerelease only, or breaking changes without notes |
 
-- **Old is not the same as established.** An unmaintained library fails the
+No single signal decides. Weigh them together:
+
+- **Young is not the same as obscure.** A newer tool with credible people
+  behind it, real adoption, and active development is a legitimate pick,
+  and often the best-designed one available. Choosing it over an older
+  incumbent is right when it fits the project better. What youth calls for
+  is care in proportion to what rests on the tool: spike it if it is a
+  hinge decision, pin the exact version, expect its API to change, record a
+  fallback if a defensible one exists, and tell the user plainly.
+- **A single maintainer is not a failure.** Many heavily used, well-run
+  projects have one. A single maintainer with minimal adoption is.
+- **Old is not the same as trustworthy.** An unmaintained library fails the
   bar however long it has existed.
-- **Popular is not the same as fitting.** Download counts say nothing about
+- **Popular is not the same as fitting.** Usage numbers say nothing about
   this project's requirements.
-- **An obscure project fails the bar**, with the narrow exception under
-  "Adopt or build". When nothing established fits, the default is to build.
-- **A young tool from a credible team is a different case.** It can take a
-  hinge role when it is clearly the best fit for a requirement nothing more
-  established meets. Then it is spiked, pinned to an exact version, given a
-  recorded fallback where a defensible one exists, and the user is told
-  plainly that it is young.
+- **Obscure fails the bar**: minimal adoption and nobody credible behind
+  it. Apart from the narrow exception under "Adopt or build", when nothing
+  trustworthy fits, the default is to build.
 
 ## Bringing it to the user
 
