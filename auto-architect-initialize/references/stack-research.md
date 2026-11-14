@@ -37,13 +37,30 @@ gets a current-version check and a one-line pick.
 - **Build** when the need is small or specific to this project, when a
   dependency would bring far more than is used, or when nothing available
   clears the maturity bar and the thing is small enough to own.
-- **A small unproven package is rarely the answer.** It has to be trusted
-  like a mature dependency and maintained like the project's own code. If a
-  mature option exists, use that. If the need is small, write it.
+- **An obscure package is almost never the answer.** A repository with a
+  few stars and one author has to be trusted like an established dependency
+  and maintained like the project's own code. If an established option
+  exists, use that; otherwise build it. The exception is narrow: a niche
+  problem too complex to build, where there is a specific reason to believe
+  this package is sound. That is a judgment for the architect and the user
+  together, and the reason is recorded.
 
-Whatever is adopted for a hard part sits behind one module of the project's
-own. That keeps the choice replaceable, and it means the project's tests,
-not the dependency's, define correct behavior.
+### Wrapping what is adopted
+
+Putting a dependency behind one module of the project's own keeps it
+replaceable, and it means the project's tests, not the dependency's, define
+correct behavior. Whether to do it is a judgment about cost:
+
+- **Worth it** for a dependency with a narrow call surface that carries a
+  hard part: date math, a parser, a payments client.
+- **Not worth it** for a dependency that shapes the code around it, such as
+  a UI framework or a sync layer used throughout. An abstraction over one
+  of those leaks, hides the features it was chosen for, and costs more than
+  the replacement it insures against. There the protection is the research,
+  the spike, and data kept in a portable form.
+
+Say which case each core dependency is, so the implementer does not add or
+omit a wrapper by habit.
 
 ## Research procedure
 
@@ -57,8 +74,9 @@ For each core dependency:
 2. **Derive the requirements from this project** — the specific, unusual
    ones. "Writes must be validated on the server because projects will be
    shared" sorts candidates better than any generic comparison.
-3. **Shortlist two to four serious candidates.** Name what each would do
-   better than the others.
+3. **Shortlist the serious candidates**, usually two to four, and name what
+   each would do better than the others. Sometimes only one survives the
+   requirements; that is a finding, not a gap in the research.
 4. **Check each candidate at its current release**, from primary sources:
    its documentation, its repository, its release notes.
 
@@ -79,10 +97,13 @@ For each core dependency:
    engine that requires one database, a framework that requires one host).
    Present the whole chain, not the single pick.
 7. **Name the exit cost**: what replacing it later would involve, and what
-   can be done now to lower that (a wrapper module, a portable storage
-   format).
-8. **Recommend one, with its honest weaknesses, and name the runner-up.**
-   The runner-up is the fallback if the spike fails.
+   can be done now to lower that (a wrapper module where it is worth its
+   cost, a portable storage format).
+8. **Recommend one, with its honest weaknesses, and set out every
+   defensible alternative** with the trade-off that would make someone
+   choose it. If nothing else is defensible, say the choice is clear-cut
+   and why; do not invent a contest. For a choice that will be spiked,
+   record which alternative, if any, is the fallback should the spike fail.
 
 Use parallel read-only research agents for breadth, and read the primary
 source yourself for any claim a decision rests on. Comparison articles are
@@ -138,27 +159,29 @@ user, who may weigh them differently and will have preferences of their own.
 
 ## Mature enough
 
-Modern and mature pull against each other. The target is the newest option
-that clears the maturity bar — not the newest option, and not the oldest.
+The target is the modern, well-designed option that fits this project and
+is established enough to rely on. Newness is not a goal in itself, and
+neither is age.
 
-| Clears the bar | Does not |
+| Established enough | Not |
 |---|---|
-| A stable release line with a year or more of releases | Prerelease, or weeks old |
-| A team or organization behind it | A single maintainer's side project |
-| Used in production by others, in public | Demos and announcements only |
+| A stable release line with a history of releases | Prerelease, or weeks old |
+| A team or organization behind it | One author's side project |
+| Used in production by others, in public | A few stars, demos, and announcements |
 | Recent releases, issues answered | No activity in many months |
 | Changelog and documented upgrade path | Breaking changes without notes |
 
-- **Old is not the same as mature.** An unmaintained library fails the bar
-  however long it has existed.
+- **Old is not the same as established.** An unmaintained library fails the
+  bar however long it has existed.
 - **Popular is not the same as fitting.** Download counts say nothing about
   this project's requirements.
-- **Avoid small unproven packages** when a mature option exists or the need
-  is small enough to build.
-- **A young tool can take a hinge role** only when it is clearly the best
-  fit for a requirement nothing mature meets, and a credible team is behind
-  it. Then it is spiked, pinned to an exact version, given a recorded
-  fallback, and the user is told plainly that it is young.
+- **An obscure project fails the bar**, with the narrow exception under
+  "Adopt or build". When nothing established fits, the default is to build.
+- **A young tool from a credible team is a different case.** It can take a
+  hinge role when it is clearly the best fit for a requirement nothing more
+  established meets. Then it is spiked, pinned to an exact version, given a
+  recorded fallback where a defensible one exists, and the user is told
+  plainly that it is young.
 
 ## Bringing it to the user
 
@@ -167,8 +190,10 @@ The user agrees every core dependency. Make that easy:
 - Once the picks cohere, show the whole stack as one table: component,
   pick, version checked, one-line reason, tier.
 - Go through the contested or close choices one at a time: the
-  recommendation, the runner-up and what it does better, the trade-offs,
-  and what is still uncertain.
+  recommendation, each defensible alternative with the trade-off that would
+  favor it, and what is still uncertain.
+- Where a choice is clear-cut, say so in a line with the reason and move
+  on. Not every pick has a real alternative.
 - Say which claims were checked against current sources and when.
 - Ask what they already know, like, and refuse to use. Familiarity is a
   legitimate reason to pick a slightly weaker tool.

@@ -150,7 +150,7 @@ worked, in enough detail to implement again. Where it now lives if promoted.
 - Stop. Establish whether the failure is the dependency, the combination,
   or the criterion being wrong.
 - Take it to the user with options and a recommendation: switch to the
-  runner-up recorded in the decision record, relax the requirement the
-  criterion protects, or run a narrower follow-up spike.
+  fallback recorded for that decision if there is one, relax the
+  requirement the criterion protects, or run a narrower follow-up spike.
 - Record the ruling. If the decision changes, mark the old row superseded
   and re-walk every decision that depended on it before continuing.

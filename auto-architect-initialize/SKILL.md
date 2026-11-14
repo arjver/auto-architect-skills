@@ -109,9 +109,9 @@ user said they wanted to look into themselves.
   facts: a dependency is never settled on memory.
 - **Every dependency is chosen on purpose.** Each one is researched,
   compared with its alternatives, and agreed with the user in proportion to
-  what rests on it. Prefer well-designed, actively maintained, type-safe
-  tools that are mature enough to rely on. Avoid small unproven packages
-  when a mature one exists or the need is small enough to build.
+  what rests on it. Prefer modern, well-designed, type-safe tools that fit
+  the project and are established enough to rely on. An obscure package is
+  almost never right: use an established one, or build it.
 - **Fix firmly only what is expensive to reverse.** Calling a swappable
   choice "locked" spends the user's attention and is wrong the first time
   the implementer finds a better fit. This governs how firmly a choice is
@@ -207,15 +207,17 @@ researching anything.
    - *Hinge* — expensive to reverse. Decide it now with the user, record the
      rationale and rejected alternatives, and if its viability here is
      unproven, make it a spike criterion.
-   - *Default* — swappable behind a module boundary in days. Record the
-     pick and the boundary that keeps it swappable, and do not call it
-     locked. A swappable core dependency still gets the full research.
+   - *Default* — replaceable in days. Record the pick and what keeps it
+     replaceable (a wrapper module, or use confined to one place), and do
+     not call it locked. A swappable core dependency still gets the full
+     research.
    - *Deferred* — cannot be decided well until implementation (exact schema
      columns, migration tooling, lint setup). List it with who decides and
      where the decision gets recorded.
-5. **Bring each core choice to the user**: the recommendation, the
-   runner-up and what it does better, the trade-offs, the version and date
-   you checked, and what is still uncertain. Ask what they already know,
+5. **Bring each core choice to the user**: the recommendation, any
+   defensible alternatives with the trade-offs that would favor them, the
+   version and date you checked, and what is still uncertain. If a choice
+   is clear-cut, say so and why. Ask what they already know,
    prefer, or want to avoid, and whether they want to look into any of it
    themselves. Their skeptical questions are design input.
 6. **Check decisions against each other.** Choices constrain each other,
@@ -319,7 +321,7 @@ Skip this stage, out loud, if no hinge decision is unproven. Otherwise read
    proved: exact versions, the working patterns, and any deviation.
 
 If a criterion fails, stop and take it to the user with options — the
-runner-up from the decision record, a reduced requirement, or a deeper
+fallback recorded for that decision, a reduced requirement, or a deeper
 spike. That ruling is theirs.
 
 Exit: findings doc written; contract docs agree with it; no
@@ -343,9 +345,14 @@ block.
 
 ## Architect continuity
 
-Planning sessions run long. If context is visibly degrading, hand off at a
-stage boundary, never with a spike executor in flight. Because the decision
-record and tracker are kept current, the handoff prompt stays short —
-`references/handoff-template.md` covers it. Tell the successor to invoke
-this skill (`auto-architect-initialize`) and to re-orient from the repo
-before acting.
+Plan in one conversation where possible. The reasoning behind the decisions
+and the user's preferences transfer poorly, and a successor tends to reopen
+what it did not witness. A handoff is not a routine step between stages.
+Hand off only when the conversation has grown long enough that your context
+is clearly degrading, or when the user asks. When it does happen, prefer a
+stage boundary, and never hand off with a spike executor in flight.
+
+Because the decision record and tracker are kept current, the handoff
+prompt stays short; `references/handoff-template.md` covers it. Tell the
+successor to invoke this skill (`auto-architect-initialize`) and to
+re-orient from the repo before acting.

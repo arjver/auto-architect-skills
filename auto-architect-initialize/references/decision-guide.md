@@ -65,7 +65,7 @@ exist. For each category, either decide it or state why it does not apply.
 | Tier | Test | What to do |
 |---|---|---|
 | Hinge | Reversing it means migrating data, breaking a public contract, or touching most of the codebase; or other decisions depend on it | Decide now with the user. Record rationale and rejected alternatives. If unproven for this combination, make it a spike criterion |
-| Default | Replaceable behind a module boundary in days | Record the pick and the boundary that keeps it swappable. Do not call it locked. If the user wants to research it, track it as theirs |
+| Default | Replaceable in days | Record the pick and what keeps it replaceable (a wrapper module, or use confined to one place). Do not call it locked. If the user wants to research it, track it as theirs |
 | Deferred | Cannot be decided well before implementation | List it with who decides (usually the implementer of a named phase) and the doc where they must record it |
 
 The tier sets how firmly a choice is fixed and whether it is spiked. It does
@@ -99,7 +99,7 @@ discipline applies to the other facts a plan rests on:
 Keep one table on disk from the moment the first decision settles. It
 becomes the decisions section of the architecture doc.
 
-| Decision | Tier | Choice | Version · date checked | Why (requirements it meets) | Rejected (one line each) | Status |
+| Decision | Tier | Choice | Version · date checked | Why (requirements it meets) | Alternatives (one line each; mark the spike fallback, or "clear-cut") | Status |
 |---|---|---|---|---|---|---|
 
 The version column applies to dependencies and holds the current stable

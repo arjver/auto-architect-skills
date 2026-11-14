@@ -44,7 +44,13 @@ conversation.
 
 ## Architect handoff (unfinished planning)
 
-Hand off at a stage boundary, and never with a spike executor in flight.
+This is the exception, not a routine step between stages. Planning is best
+done in one conversation, because the reasoning behind decisions and the
+user's preferences transfer poorly. Hand off only when the conversation has
+grown long enough that context is clearly degrading, or when the user asks.
+When it does happen, prefer a stage boundary, and never hand off with a
+spike executor in flight.
+
 The user pastes the prompt into a fresh conversation; deliver it in a single
 fenced code block. Use the same or a similarly capable model — the successor
 inherits judgment, not just a task list.
