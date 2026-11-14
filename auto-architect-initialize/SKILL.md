@@ -155,16 +155,20 @@ this?", "is this allowed?"). Before recommending anything:
    would change a decision; for the rest, state your assumption and let the
    user correct it. Batch the questions, and use the harness's structured
    question tool for discrete choices if it has one.
-3. Get the **eventual** feature set, not just the first version, including
-   what is deliberately out. Knowing where the project is going is the main
+3. Get the **eventual** feature set, not just the first version, and write
+   it down as a feature inventory: a list with each feature marked first
+   version, later, or out. Knowing where the project is going is the main
    advantage of planning: architecture is chosen against the destination,
-   while features are built in order.
+   while features are built in order. The inventory is a working list, not
+   a commitment. The user may add, cut, or reorder features during
+   development; each change is recorded, and an added feature is walked
+   through the data model to check that its data has a home.
 4. Raise legal or feasibility concerns plainly and once (licensing,
    trademarks, regulated data, platform rules), with the caveat that it is
    not legal advice.
 
-Exit: a short product statement, constraint list, and non-goals that the
-user confirms.
+Exit: a short product statement, constraint list, feature inventory, and
+non-goals that the user confirms.
 
 ## Stage 2 — Locate the difficulty
 
@@ -246,41 +250,48 @@ is worked out with the user here and not left to fall out of the first
 migration. Skip this stage only if the project stores no structured data
 and defines no persistent format or public interface.
 
-1. **Draft the conceptual model** from the eventual feature set: the
+1. **Draft the conceptual model** from the feature inventory: the
    entities, how they relate, what owns each record, and where the
    permission boundary sits. Plain words, no column types.
 2. **Apply the retrofit-hostile inventory entity by entity**: identity,
    what is per-user versus shared, ordering, deletion, history, and time.
-3. **Walk every eventual feature through the model**, including the ones
-   that ship much later, and name where its data will live. A feature whose
-   data has no home without reshaping an existing entity is a retrofit
-   found early. If giving it a home now is cheap (a field or table that
-   stays unused until then), do it now.
-4. **Check the model against the chosen stack**: what the data store, sync
+3. **Walk every feature in the inventory through the model**, including
+   the ones that ship much later, and name where its data will live. A
+   feature whose data has no home without reshaping an existing entity is a
+   retrofit found early. If giving it a home now is cheap (a field or table
+   that stays unused until then), do it now.
+4. **Work out who can do and see what**, where that applies: the project
+   has more than one kind of actor, or holds shared or sensitive data. List
+   the operations on the model and who may perform each, and for each
+   entity and sensitive field, who can read it. A single-user local tool
+   skips this step.
+5. **Check the model against the chosen stack**: what the data store, sync
    layer, and auth library require or forbid, which tables they own, and
    what reaches clients versus what stays on the server.
-5. **Check it against real data** if users will migrate from something.
+6. **Check it against real data** if users will migrate from something.
    Get a sample export and confirm every field that must survive import
    has a place.
-6. **Take the open modeling questions to the user as a batch**, each with
+7. **Take the open modeling questions to the user as a batch**, each with
    a recommendation and what it would cost to change later.
-7. **Name what is left to the implementer** (exact types, indexes,
+8. **Name what is left to the implementer** (exact types, indexes,
    migration tooling) and where they must record it.
 
 For a project with no stored data, do the same for whatever persists or is
 depended on by others: a file format, a wire protocol, a public API, a
 command-line surface.
 
-Exit: the user has ruled on the open modeling questions, every eventual
-feature has a home in the model, and the draft is on disk.
+Exit: the user has ruled on the open modeling questions, every feature in
+the inventory has a home in the model, access rules are settled where they
+apply, and the draft is on disk.
 
 ## Stage 5 — Gap check
 
 Before writing the full docs, summarize everything decided back to the user
 and look for what is missing. Walk the cross-cutting areas that rarely come
 up on their own: authentication and sessions, deletion and undo, retention
-and history, import and export, testing strategy, deployment and backups,
-dependency upgrades, observability, naming, and licensing.
+and history, import and export, testing strategy and how each phase will be
+verified, deployment and backups, dependency upgrades, observability,
+naming, and licensing.
 
 Each gap ends in one of three states: decided now, deferred with an owner,
 or on the tracker with what blocks it.
@@ -308,6 +319,23 @@ shaped. The rules that matter most:
   decide implicitly in the middle of a function. This is where a strong
   model earns its cost, so be exhaustive here and terse elsewhere.
 - Anything unverified is marked as such, with how to verify it and who will.
+- Every mechanical gate in the roadmap names the check that proves it, and
+  the means to run that check are built in or before the phase it guards.
+
+**Cold read.** Before taking the docs to the user, test them the way they
+will be used. Dispatch a fresh read-only subagent that has only the docs,
+and ask it for two things: the questions it would need answered to build
+the first phase, and any places where the docs contradict each other. Then
+triage what comes back:
+
+- A sensible question whose answer would change what gets built is a gap.
+  Fix the doc.
+- A question about implementation detail belongs to the build. Leave it.
+- Anything else is dropped.
+
+The cold read is a way to find real gaps, not a list to clear: there is no
+obligation to resolve every question. Skip it for a project small enough
+to fit in one doc, or if the harness cannot spawn subagents, and say so.
 
 Exit: the user has read and approved the docs. Committing them is their call.
 

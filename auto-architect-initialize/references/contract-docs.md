@@ -11,12 +11,13 @@ architecture doc.
 
 | Doc | Needed when | Contains | Leaves out |
 |---|---|---|---|
-| Architecture | Always | Product overview and non-goals; platforms and delivery order; the stack, with each core dependency's version and the date it was checked; the decision record with rationale and rejected alternatives; one section per hard part describing the design; security posture; testing strategy; hosting and cost; known risks and accepted trade-offs | Schemas, types, API shapes |
+| Architecture | Always | Product overview, feature inventory, and non-goals; platforms and delivery order; the stack, with each core dependency's version and the date it was checked; the decision record with rationale and rejected alternatives; one section per hard part describing the design; security posture; testing strategy; hosting and cost; known risks and accepted trade-offs | Schemas, types, API shapes |
 | Roadmap | Always | Phases in build order, each with its headline work and its gate; standing rules | Task-level breakdowns — those belong to the phase when it starts |
 | Agent notes | Always | Two or three lines on what the project is; the stack in one line; a handful of invariants; an index of the docs | Anything a doc already says |
 | Tracker | Always | Open items, verify items with owners, what is next | Settled decisions |
 | Readme stub | Always | What it is, its stage, a pointer to the architecture doc | Everything else, until release |
-| Data model | The project stores structured data (drafted in Stage 4) | Entities, fields in plain words, relationships, ownership and permission boundary, what is per-user versus shared, deletion and ordering rules, cross-cutting semantics, where the data for later features will live, what is left to the implementer | Column types, indexes, tool-specific syntax |
+| Data model | The project stores structured data (drafted in Stage 4) | Entities, fields in plain words, relationships, ownership and permission boundary, what is per-user versus shared, deletion and ordering rules, cross-cutting semantics, where the data for later features will live, who can read and write what (where the project has more than one kind of actor or sensitive data), what is left to the implementer | Column types, indexes, tool-specific syntax |
+| UI conventions | The project has a user interface. A command-line tool or public API gets the equivalent: naming, error format, output format | Screen and navigation inventory; component policy (which library primitives are used, what may be customized, where shared components live); the interaction patterns that must stay consistent; layout per form factor | Pixel-level design, per-screen specs |
 | Behavior contracts | Behavior has edge cases an implementer would decide implicitly | Numbered decisions for concurrency, conflicts, undo, time, failure, and partial states — each stating the rule and, where relevant, what the reference product does | Rationale essays; one or two sentences each |
 | Domain specs | Logic whose regressions are silent: grammars, parsers, calculations, protocols, permission matrices | The rules, the precedence and disambiguation order, and the seed cases for a table-driven test suite | The implementation approach |
 | Project structure | More than one package, app, or deployable | Layout, dependency direction, where each kind of code goes, the few conventions that enforce the architecture | Tooling minutiae |
@@ -85,7 +86,8 @@ Order phases so that nothing built early has to be rebuilt:
 1. **Spike** (if any) — the hinge risk, before the real schema.
 2. **Foundation** — whatever every feature writes through: schema, shared
    domain logic with its test tables, the write path and its authorization,
-   and CI. No user-facing features yet.
+   CI, and the first means of running the checks that later gates rely on
+   (see "Proving a gate"). No user-facing features yet.
 3. **A usable core** — the smallest version the builder can use for real.
 4. **Breadth** — the remaining features, in order of dependency.
 5. **Platforms and hardening** — additional targets, each behind the seam
@@ -104,12 +106,31 @@ Give each phase one gate, and say which kind it is:
   green, real data imports cleanly). It blocks the next phase.
 - **Acceptance gate** — needs a person or a period of real use (the builder
   relies on it day to day, a reminder fires on a real phone). It runs
-  alongside the next phase,
-  and its result is recorded when it comes in. Making it blocking only
-  results in the gate being waived.
+  alongside the next phase, and its result is recorded when it comes in.
+  Making it blocking only results in the gate being waived.
 
 The best acceptance gate for a usable core is the builder relying on it in
 place of whatever they used before.
+
+### Proving a gate
+
+Each mechanical gate names the check that proves it, and the roadmap places
+the means to run that check in or before the phase it guards. Whoever
+builds the phase, usually an agent, must be able to run the check without
+help; anything only a person can check is an acceptance gate.
+
+What the means are depends on the project:
+
+| Project | Typical means |
+|---|---|
+| Library | A test suite with example inputs and expected outputs |
+| Command-line tool | Scripted runs against fixture files, comparing output |
+| Service or API | One command that brings up a local stack, recreatable test data, and a script that exercises it end to end |
+| App with a user interface | The same, plus a way to drive the interface: a browser or simulator harness running a few smoke flows |
+
+The foundation phase builds the first of these. A later phase whose gate
+needs something more says what will be built to check it, as part of that
+phase.
 
 ### Standing rules
 

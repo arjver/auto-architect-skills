@@ -34,6 +34,10 @@ docs and drives subagent executors, as in `auto-architect-refactor`.
 - There is no existing behavior to freeze. The contract docs and the
   roadmap phase's gate take the place the frozen boundary has in the
   refactor skill.
+- When the phase is a project's foundation, the architect checks the
+  cross-cutting conventions it sets (schema tooling, identifier format,
+  time handling) against the contract docs before later phases build on
+  them.
 
 ## Open
 

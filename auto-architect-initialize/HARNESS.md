@@ -17,7 +17,7 @@ plan. Edit it to match the harness you're running the architect in.
 
 | Helper | Used for | Spawn as |
 |---|---|---|
-| `research` | Read-only breadth research: library landscape, maintenance status, platform limits. May run in parallel | Devin `run_subagent`, profile `big-change-sweep` (`gpt-5-6-luna-high`); keep the dispatch prompt read-only |
+| `research` | Read-only breadth research: library landscape, maintenance status, platform limits. May run in parallel. Also runs the cold read of the contract docs in Stage 6 | Devin `run_subagent`, profile `big-change-sweep` (`gpt-5-6-luna-high`); keep the dispatch prompt read-only |
 | `vision` | Browser checks of spike criteria that can only be observed in a UI | Devin `run_subagent`, profile `big-change-visual` (`gpt-5-6-luna-high`); dispatch in the foreground and instruct it to load the `core` skill and use the `agent-browser` CLI |
 
 ## Capability flags
